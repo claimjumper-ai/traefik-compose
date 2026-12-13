@@ -33,3 +33,10 @@ networks:
 Staging CA while a host is being rebuilt (untrusted certs, no rate limit).
 To switch to production: remove `ACME_CASERVER`, delete the
 `traefik_letsencrypt` volume on the host, redeploy.
+
+## Timeouts
+
+`websecure` reads a whole request (body included) for up to 300 s, not
+Traefik's default 60 s, so large backlayer transcript uploads over a slow
+uplink finish; it matches backlayer's `transcriptUploadWait` (5 min).
+writeTimeout stays 0 (streams) and idleTimeout at its default.
