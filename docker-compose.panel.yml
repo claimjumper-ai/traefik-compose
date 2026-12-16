@@ -1,0 +1,10 @@
+# Override for hosts the admin panel creates: pins the `proxy` subnet so
+# Traefik's 172.18.0.2 (docker-compose.yml) is guaranteed by design.
+# Deploy as base + this file. NEVER add it to a stack already running on a host:
+# the pin changes compose's network config hash, so the next `up` stops Traefik
+# and fails to recreate `proxy` while other stacks are attached.
+networks:
+  proxy:
+    ipam:
+      config:
+        - subnet: 172.18.0.0/16

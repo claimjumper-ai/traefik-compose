@@ -28,6 +28,18 @@ networks:
     external: true
 ```
 
+## Panel-created hosts: pinned subnet
+
+The Backlayer admin panel deploys this repo as each new host's Traefik stack
+with `ACME_EMAIL`, as base + override: compose file `docker-compose.yml`,
+additional file `docker-compose.panel.yml`. The override pins `proxy` to
+`172.18.0.0/16`, so Traefik is always `172.18.0.2` and instances can set
+`TRUSTED_PROXY_CIDRS=172.18.0.2/32`.
+
+Existing hosts must not add the override to a running stack: it changes the
+network's config hash, so the next `up` stops Traefik and fails to recreate
+`proxy` while other stacks are attached. They keep `docker-compose.yml` alone.
+
 ## Certificates
 
 Staging CA while a host is being rebuilt (untrusted certs, no rate limit).
