@@ -10,6 +10,9 @@ services:
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false
       - --providers.docker.network=proxy
+      # File provider for the shared chat routes (metarein mr-zuyi.52): /routes/<label>.yml, written by metarein-runner.
+      - --providers.file.directory=/routes
+      - --providers.file.watch=true
       - --entrypoints.web.address=:80
       - --entrypoints.web.http.redirections.entrypoint.to=websecure
       - --entrypoints.web.http.redirections.entrypoint.scheme=https
@@ -27,6 +30,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - traefik_letsencrypt:/letsencrypt
+      - chat-routes:/routes:ro
     networks:
       proxy:
         ipv4_address: 172.18.0.2
@@ -39,3 +43,6 @@ networks:
 
 volumes:
   traefik_letsencrypt:
+  # Fixed name: the chat stack's route writer mounts the same volume read-write.
+  chat-routes:
+    name: chat-routes
