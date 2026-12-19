@@ -35,7 +35,9 @@ services:
       proxy:
         ipv4_address: 172.18.0.2
       # Shared with zulip-shared only (metarein mr-zuyi.10.1); created once by the operator.
+      # Pinned: the box firewall (stack box-firewall) allows tcp/443 to exactly this address (mr-zuyi.60).
       chat-edge:
+        ipv4_address: 172.29.0.2
 
 networks:
   # Created here, joined by every other stack as `external: true, name: proxy`.
