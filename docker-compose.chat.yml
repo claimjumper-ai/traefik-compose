@@ -4,6 +4,7 @@
 services:
   traefik:
     networks:
+      # Shared with zulip-shared only (metarein mr-zuyi.10.1).
       # Pinned: the box firewall (stack box-firewall) allows tcp/443 to exactly this address (mr-zuyi.60).
       chat-edge:
         ipv4_address: 172.29.0.2
