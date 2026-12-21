@@ -44,6 +44,10 @@ network's config hash, so the next `up` stops Traefik and fails to recreate
 
 `docker-compose.chat.yml` attaches Traefik to the external `chat-edge` network (172.29.0.2); only the host that runs the shared chat (the metarein box) deploys it, as base + this file.
 
+## Rule: the base must deploy on a blank host
+
+`docker-compose.yml` must deploy on a blank host. Whatever only one host has (an external network, a pinned address on it) goes in an override file that only that host deploys: `docker-compose.panel.yml` (panel-created hosts, deployed by the admin panel) and `docker-compose.chat.yml` (the chat host, deployed by its operator).
+
 ## Certificates
 
 Staging CA while a host is being rebuilt (untrusted certs, no rate limit).
