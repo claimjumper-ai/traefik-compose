@@ -40,6 +40,10 @@ Existing hosts must not add the override to a running stack: it changes the
 network's config hash, so the next `up` stops Traefik and fails to recreate
 `proxy` while other stacks are attached. They keep `docker-compose.yml` alone.
 
+## Chat host: chat-edge
+
+`docker-compose.chat.yml` attaches Traefik to the external `chat-edge` network (172.29.0.2); only the host that runs the shared chat (the metarein box) deploys it, as base + this file.
+
 ## Certificates
 
 Staging CA while a host is being rebuilt (untrusted certs, no rate limit).

@@ -1,0 +1,14 @@
+# Override for the host that runs the shared chat (the metarein box): attaches
+# Traefik to the `chat-edge` network (metarein mr-zuyi.10.2, mr-zuyi.56).
+# Deploy as base + this file. The network is created once by the operator.
+services:
+  traefik:
+    networks:
+      # Pinned: the box firewall (stack box-firewall) allows tcp/443 to exactly this address (mr-zuyi.60).
+      chat-edge:
+        ipv4_address: 172.29.0.2
+
+networks:
+  chat-edge:
+    external: true
+    name: chat-edge
